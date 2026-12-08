@@ -1,0 +1,12 @@
+# Attribution
+
+Zach Sparks (falsIF.ai), December 7, 2026. Final S037/S038 C11 research conducted using falsIF.ai, powered by GPT-6.2; Claude contributed to the broader odd-cycle research collaboration. The final construction and Lean proof are derivative scientific contributions and preserve prior attribution.
+
+- Hall: pinned [C11 Lean 4 proof infrastructure](https://github.com/Hallllllll/c11-shannon-capacity-lean4/tree/3326aab9a574d33f59ddbee9aefc8f88f1f538ff), including the finite table emitter and exact verification approach. The pinned upstream license and notice are reproduced under upstream/.
+- Matthew Protti: [C11 R10 starting construction, v0.5.0](https://github.com/matthewprotti/c11-shannon-capacity-lower-bound/releases/tag/v0.5.0), the 58-family base and recursive substitution system.
+- Pjotr Buys, Sven Polak and Jeroen Zuiddam: [Lean-verified lower bounds for the Shannon capacity of odd cycles](https://github.com/spectra-research/shannon-capacity-lean), revision aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65 as ported by Hall. The generic ShannonBounds lemmas are theirs.
+- Baumert, McEliece, Rodemich, Rumsey, Stanley and Taylor: classical cube packing underlying the base construction, as acknowledged by upstream.
+- The broader related public odd-cycle research includes Inan and the independent work in the pinned upstream bibliography. No assertion of global priority is made.
+
+The exact upstream NOTICE is preserved verbatim; its sentence about enlarging two internal substitutions and the terminal code describes Hall's own historical certificate, not the new S037 result. The latter uses context-local recursive-table repair and S038 context tagging. No upstream optimization source is distributed here. The build downloads the pinned public source.
+

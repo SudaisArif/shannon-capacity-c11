@@ -1,0 +1,160 @@
+{
+  "checked_on": "2026-12-08",
+  "scope": "Strongest public lower-bound certificates found in this search, not a proof that all literature has been exhausted. Metadata/source inspection is distinct from mathematical certificate verification.",
+  "tracker_url": "https://teorth.github.io/optimizationproblems/constants/9a.html",
+  "baselines": [
+    {
+      "id": "polak_schrijver_2019",
+      "cycle": 7,
+      "dimension": 5,
+      "M": "367",
+      "publication_year": 2019,
+      "preprint_first_date": "2018-08-22",
+      "preprint_revision_date": "2018-11-26",
+      "status": "refereed journal article",
+      "journal": "Information Processing Letters 143 (2019), 37-40",
+      "doi": "10.1016/j.ipl.2018.11.006",
+      "source": "https://arxiv.org/abs/1808.07438v2",
+      "certificate_location": "Appendix explicit code",
+      "verification": "367-word code checked in the exposition preparation; source Section3 reports no 3-for-4 exchange."
+    },
+    {
+      "id": "sparks_2026",
+      "cycle": 7,
+      "dimension": 700,
+      "M": "139378634277204277535049370701991748901116919913215448049392524210263748133336777762798337603789785471416863666113792883695494527869663795488114774065833470610571681687297779984076173855333132924808218813401171987852273877509461747948237758270688213117533297991579716601634473827674148235416661201531952677962373180634886269469455473645030682122639219240887361",
+      "reported_strict_lower_decimal": "3.258840743626256307481363428131",
+      "publication_date": "2026-12-03",
+      "formal_supplement_date": "2026-12-05",
+      "status": "public computational certificate; author-supplied Lean replay with native computation assumptions; external independent confirmation pending",
+      "commit": "d14e29922f5be45fedf54bc7a8b03427dbcdaa0a",
+      "source": "https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/tree/d14e29922f5be45fedf54bc7a8b03427dbcdaa0a",
+      "verification_here": "metadata and source inspection only"
+    },
+    {
+      "id": "laverdi_2026",
+      "cycle": 7,
+      "dimension": 700,
+      "M": "139378678161971059967675261832239817126670529101908245059609827825387180764420383823055704139298072243481842610504634345211140125629595331950800569860620421996017739755334218768127868414410541230027650001257732904130663432842096168903815137604072855485570818126666152335625793756831656220570823898539667158445940317896968925225688928299189061359434702168851521",
+      "reported_strict_lower_decimal": "3.258840745092082977342885526311",
+      "publication_date": "2026-12-06",
+      "date_source": "Tao optimization tracker reference LaV2026",
+      "status": "public unrefereed computational certificate; independent outside verification not claimed by source",
+      "commit": "c46e51b3626e2715a30a9e473239b3e1e921883b",
+      "source": "https://raw.githubusercontent.com/alexanderlvdi/baku-verified-results/c46e51b3626e2715a30a9e473239b3e1e921883b/19-shannon-capacity-c7/README.md",
+      "certificate_url": "https://raw.githubusercontent.com/alexanderlvdi/baku-verified-results/c46e51b3626e2715a30a9e473239b3e1e921883b/19-shannon-capacity-c7/candidate_cert.json",
+      "reported_certificate_sha256": "3aa1f36224fde842e3fcc11080e424b014ba68ab3d62e0e1eefe14c721a5b854",
+      "verifier_url": "https://raw.githubusercontent.com/alexanderlvdi/baku-verified-results/c46e51b3626e2715a30a9e473239b3e1e921883b/19-shannon-capacity-c7/verify.py",
+      "verification_here": "read-only source inspection and exact rate comparison only; certificate replay not performed by this literature audit",
+      "notes": [
+        "GitHub old repository name baku-verified-results redirects to verified-results at the same pinned commit.",
+        "Verifier checks factors, side books3..9 and outer construction. Pinned upstream base/rules and sideCounts2 need a foundation replay; hashes alone are provenance, not mathematical proof."
+      ]
+    },
+    {
+      "id": "hall_2026",
+      "cycle": 11,
+      "dimension": 213,
+      "M": "15582599747725938556497387007339123693403494682504054348610751383542277727755627434157080590458611172608390494998068584563458916101473230372692587835786446",
+      "reported_strict_lower_decimal": "5.295526035422003",
+      "root_approximation": "5.29552603542200373184948720",
+      "publication_date": "2026-11-27",
+      "date_note": "Initial public commit and CITATION.cff date agree.",
+      "status": "public computational certificate with author-supplied kernel-verification claim; this audit has not rebuilt it",
+      "source": "https://github.com/Hallllllll/c11-shannon-capacity-lean4",
+      "certificate_location": "certificates/c11.json",
+      "verification_here": "Independent exact symbolic replay from physical base words passed; source Lean build not rerun.",
+      "commit": "3326aab9a574d33f59ddbee9aefc8f88f1f538ff",
+      "current_head_observed": "34f41e5a1814be5bba5358864ed4a230ceb1337c",
+      "commit_date_utc": "2026-11-27T12:04:11Z",
+      "certificate_url": "https://raw.githubusercontent.com/Hallllllll/c11-shannon-capacity-lean4/3326aab9a574d33f59ddbee9aefc8f88f1f538ff/certificates/c11.json",
+      "local_certificate_sha256": "25a66e4ceb5584fa8a6bbde585213fe0e94c6b384e8a042798d639288fd808a2",
+      "license": "Apache-2.0; upstream NOTICE preserved in hall_c11_notice.txt",
+      "doi": "10.5281/zenodo.24587935",
+      "comparison_status": "historical; superseded by Mustafa and Sparks"
+    },
+    {
+      "id": "mustafa_c11_2026",
+      "author": "Mustafa Ahmed",
+      "cycle": 11,
+      "dimension": 219,
+      "M": "343824504143558289218628489904347434690433188186763289771336144956131602231841231522536493613209100614750358960105448526960279801226472873388659989624573130360",
+      "reported_strict_lower_decimal": "5.29553952413570228385",
+      "publication_date": "2026-12-04",
+      "commit_date_utc": "2026-12-04T12:30:50Z",
+      "commit": "59050dba7ab9f1781cca3a10cf32feb176ef6839",
+      "current_head_observed": "0a5b310b3c4cd77e5e910a1bcea7d886763f84ae",
+      "doi": "10.5281/zenodo.24837456",
+      "source": "https://github.com/mustafa-sec/shannon-capacity-c11-c13/tree/59050dba7ab9f1781cca3a10cf32feb176ef6839",
+      "certificate_url": "https://raw.githubusercontent.com/mustafa-sec/shannon-capacity-c11-c13/59050dba7ab9f1781cca3a10cf32feb176ef6839/data/c11_d219_witness.json",
+      "local_certificate_sha256": "000b36a3d27b536a3b04697ce97c6b80f6c9b10718096d0e6df659fbb6842b43",
+      "status": "public computational certificate; source reports Lean 4.36.0 kernel proof; not a refereed publication claim",
+      "verification_here": "Source inspection and exact cardinality comparison only; not a full replay.",
+      "license": "Source reports MIT for original material; Apache-2.0 and CC-BY-4.0 upstream portions retained under notices.",
+      "comparison_status": "historical; superseded by Sparks"
+    },
+    {
+      "id": "sparks_c11_2026",
+      "author": "Zach Sparks (falsIF.ai)",
+      "cycle": 11,
+      "dimension": 213,
+      "M": "15609924703245339893984806083857259279882332157558635066777799255021926625201087021646621462775492801573546067359710286093618411557986458485991942940970339",
+      "reported_strict_lower_decimal": "5.295569593663310722616297328200",
+      "publication_date": "2026-12-07",
+      "commit_date_utc": "2026-12-07T22:44:53Z",
+      "commit": "943623aa0a4b401e03608f02ffb0b1026673ce4c",
+      "current_head_observed": "2e6b8ce927da33243b1fac220dc3b92ec44d04d3",
+      "current_head_date_utc": "2026-12-07T23:08:18Z",
+      "certificate_last_change_commit": "943623aa0a4b401e03608f02ffb0b1026673ce4c",
+      "source": "https://github.com/zpsparks2026/falsifai-c11-shannon-capacity/tree/943623aa0a4b401e03608f02ffb0b1026673ce4c",
+      "certificate_url": "https://raw.githubusercontent.com/zpsparks2026/falsifai-c11-shannon-capacity/943623aa0a4b401e03608f02ffb0b1026673ce4c/certificate.json",
+      "local_certificate_sha256": "fd5f79d1a7091ed75ffa046fbf13871e4f02d880528bc4ad7e0c2867490e1f05",
+      "status": "public computational certificate; source reports kernel-checked Lean 4.36.0 proof; no referee/global-priority assertion",
+      "verification_here": "Independent exact symbolic replay from physical base words passed; original Lean proof not rebuilt.",
+      "license": "Upstream Apache-2.0 retained. LICENSE.md asserts no additional blanket licensing grant over newly authored explanatory text and mathematical artifacts. See sparks_c11_license.txt and sparks_c11_attribution.txt.",
+      "comparison_status": "strongest C11 public certificate located by this search as of 2026-12-08; not an exhaustive-priority claim",
+      "notes": [
+        "The Lnum/Lden metadata in certificate.json remains the older Hall threshold. Use exact M for the current construction rate.",
+        "Context-local separation and context-tagging are explicitly described in the published construction; these are prior art."
+      ],
+      "upstream_certificate_sha256": "fd5f79d1a7091ed75ffa046fbf13871e4f02d880528bc4ad7e0c2867490e1f05",
+      "upstream_git_blob_sha": "05021dd972f7a6ca4a2f1a9db1c947a1cd3045ab",
+      "certificate_bytes": 107838
+    }
+  ],
+  "finite_power_context": {
+    "cycle": 7,
+    "dimension": 5,
+    "known_lower_size": 367,
+    "reported_upper_size": 392,
+    "upper_source": "https://charlesponeill.com/maths-releases/seven-cycle-five/seven-cycle-five.pdf",
+    "upper_source_title": "The fourth strong power of the seven-cycle has independence number at most112",
+    "upper_source_date": "2026-11-24",
+    "upper_status": "public computer-assisted preprint; theorem1 gives alpha(C7^4)<=112, corollary2 gives alpha(C7^5)<=392; not independently replayed here",
+    "classical_theta_upper_size": 401,
+    "target_size": 368,
+    "target_rate_approximation": "3.2596394386926580409057580389058610206396137108382035663528709645",
+    "target_rate_gain_over_laverdi_approximation": "0.0007986936005750635628725125946453615737774283632278803687534202",
+    "exact_comparison": "368**140 > M_laverdi",
+    "exact_comparison_passed": true,
+    "novelty_search_result": "No verified368-word construction found. This does not prove none exists or that all publications have been searched.",
+    "historical_search_limits": "Polak-Schrijver Section3 reports exhaustive absence of 3-for-4 exchanges around their code. Later public projects also report unsuccessful searches and restricted-domain obstructions."
+  },
+  "exact_cross_power_comparisons": {
+    "Sparks_versus_Mustafa": "M_Sparks**219 > M_Mustafa**213",
+    "verified": true
+  },
+  "local_candidates": {
+    "first_hall_extension": {
+      "status": "valid exact construction, superseded as a public-bound improvement by newer sources",
+      "rate_approximation": "5.295526035422399921954187896726315",
+      "audit": "c11_independent_audit.json"
+    },
+    "sparks_internal_extension": {
+      "status": "independently computationally verified candidate improves strongest public C11 certificate located; not yet externally reviewed or proved novel",
+      "dimension": 213,
+      "rate_strict_lower": "5.295569594446965956176085820352",
+      "audit": "sparks_independent_audit.json"
+    }
+  }
+}

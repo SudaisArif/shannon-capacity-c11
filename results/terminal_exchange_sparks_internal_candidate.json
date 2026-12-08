@@ -1,0 +1,20 @@
+{
+  "baseline": "theory/sparks_internal_candidate.json",
+  "baseline_M": "15609925195276692155575543709606916055744004839673692112508847256297275188725374719303349107831171969700738288716388050412706128748014319417531566351312102",
+  "support_sizes": [
+    8,
+    8,
+    9,
+    8
+  ],
+  "all_supported_tuples": 4608,
+  "candidate_pool_at_most_three_blockers": 1794,
+  "candidate_pairs_examined": 1608321,
+  "pair_scan_complete": true,
+  "elapsed_seconds": 0.7883658340433612,
+  "gain": "0",
+  "new_M": "15609925195276692155575543709606916055744004839673692112508847256297275188725374719303349107831171969700738288716388050412706128748014319417531566351312102",
+  "added": [],
+  "removed": [],
+  "scope": "Every one-rectangle replacement; two additions restricted to <=3 blockers each."
+}

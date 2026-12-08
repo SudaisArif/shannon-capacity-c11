@@ -1,0 +1,16 @@
+{
+  "repository": "alexanderlvdi/verified-results",
+  "commit": "c46e51b3626e2715a30a9e473239b3e1e921883b",
+  "subdirectory": "19-shannon-capacity-c7",
+  "files": {
+    "README.md": "dcd4da4a180dc293cd054540189fdf55199a0e9b5511d1224b8d377ed44b8120",
+    "candidate_cert.json": "3aa1f36224fde842e3fcc11080e424b014ba68ab3d62e0e1eefe14c721a5b854",
+    "upstream/data/bpz_seed.json": "fc10630c2b33803fbac4987fb3d195cfa0c7af308e1cc46a66a0f39e74fdc5e8",
+    "upstream/data/claim.json": "7d3d4a30d56e071bd94c92d88be528515a4880f48fcc04b4ade5827e719ef2bb",
+    "upstream/data/exchanges.txt": "6c51c1bb85045e7afb575f1d570ea9e13ac52211375a646f854b645b3c9be131",
+    "upstream/data/rectangles.json.gz": "3ce42a57757da666b9ed07b705b023d28907be6bf02f97636f247e7f3092055c",
+    "upstream/data/rules.json": "074adea9b28907e5a14cb40a1f7f34509e6c0a99d103ad915cd8c6044e479e80",
+    "upstream/data/side_codes.json.gz": "f2ea7024449d3ead04400230b39c5fbca54c667844a1a52c4d360a3e3e392db1",
+    "verify.py": "8813ec8a2c18aecceb956bcbbb7a8c6a498e8793a5dc9d6ca7297d721dbbceae"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "scope": "Fresh export using only Git-included files, no vendored Sparks data or local Python environment. HTTPS fetch and SHA256 pin succeeded; generated certificate hash matched; exact verifier, separate occurrence audit, and all11unit tests passed.",
+  "python": "3.14 (local clean export); GitHub Actions3.12 configured but not run onGitHub",
+  "certificate_sha256": "42eba310b29c3139dc3dce191b68c449b3413e2dfc044295661418ca6d593867",
+  "date": "2026-12-08"
+}

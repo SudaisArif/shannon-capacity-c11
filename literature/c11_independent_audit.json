@@ -1,0 +1,56 @@
+{
+  "status": "PASS: independent exact symbolic replay",
+  "scope": "Computational verification, not a Lean formalization or external human review",
+  "baseline_M": "15582599747725938556497387007339123693403494682504054348610751383542277727755627434157080590458611172608390494998068584563458916101473230372692587835786446",
+  "new_M": "15582599747974259892292695073586147138316148790543010104659403884733013657283087152914953768405241477205444080347225501640010969300228593145754689738374446",
+  "gain_M": "248321335795308066247023444912654108038955756048652501190735929527459718757873177946630304597053585349156917076552053198755362773062101902588000",
+  "dimension": 213,
+  "added_terminal_tuples": [
+    [
+      2,
+      2,
+      23,
+      47
+    ],
+    [
+      2,
+      15,
+      5,
+      14
+    ],
+    [
+      2,
+      9,
+      15,
+      51
+    ],
+    [
+      2,
+      2,
+      3,
+      14
+    ],
+    [
+      2,
+      11,
+      5,
+      14
+    ]
+  ],
+  "strict_root_lower_numerator": "5295526035422399921954187",
+  "strict_root_upper_numerator": "5295526035422399921954188",
+  "root_denominator": "1000000000000000000000000",
+  "baseline_counts": {
+    "base_independence_pairs": 18099,
+    "supported_rectangle_occurrences": 5664,
+    "node_conflict_entries": 100921,
+    "dimension": 213
+  },
+  "candidate_counts": {
+    "base_independence_pairs": 18099,
+    "supported_rectangle_occurrences": 5669,
+    "node_conflict_entries": 100921,
+    "dimension": 213
+  },
+  "inductive_justification": "Each base family is independent. Each node family is a disjoint union of Cartesian products of child families: distinct boxes have a separated coordinate. A closed-conflict matrix is recalculated exactly for every node, including equality, so family overlaps cannot cause an undetected double count."
+}

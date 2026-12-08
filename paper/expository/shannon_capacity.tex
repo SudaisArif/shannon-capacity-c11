@@ -1,0 +1,703 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=.88in,headheight=14pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage{graphicx,tikz,booktabs,enumitem,needspace,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{25,57,89}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{pdftitle={Shannon capacity: Lovasz's bound and the pentagon},pdfauthor={Sudais Arif},pdfsubject={21-317 expository paper}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}{\mathcal C}
+\newcommand{\tht}{\vartheta}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Shannon capacity and the pentagon}
+\fancyhead[R]{\small Sudais Arif}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\vspace{-1.5em}Shannon capacity:\\[3pt]Lov\'asz's bound and the pentagon}
+\author{Sudais Arif\\[3pt]\small 21-317: Topics in Analysis --- Functional Inequalities}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+How many messages can be sent through a noisy channel if no error is allowed?
+A graph records which symbols can be confused, but the best code can depend on
+how symbols are grouped into longer words. The pentagon is the simplest example
+in which this grouping improves the rate. This paper explains Lov\'asz's bound
+on Shannon capacity and proves that the capacity of the pentagon is $\sqrt5$.
+The proof combines an explicit five-message code with Bessel's inequality and
+tensor products. We then derive a matrix formulation of the bound and discuss
+a later improvement for the seven-cycle.
+\end{abstract}
+
+\section{Introduction}
+Suppose a sender chooses a symbol and sends it through a channel. The receiver
+sees an output, but that output may be compatible with more than one input.
+If two inputs can produce the same output, the receiver cannot always tell
+which one was sent. To communicate with zero error, the sender must choose
+messages so that this ambiguity never occurs between two allowed messages.
+
+The question is not just how many individual symbols can be distinguished.
+The sender can use a sequence of symbols to represent a message. Two sequences
+may be ambiguous in several positions and still be distinguishable because of
+one other position. This creates room for better codes: arranging the symbols
+together can achieve more than choosing a fixed set of safe symbols separately
+at each use of the channel.
+
+Shannon introduced the zero-error capacity problem in 1956 \cite{shannon}.
+Its graph formulation keeps exactly the information needed for zero error:
+which pairs of inputs can be confused. The actual probabilities do not enter
+this formulation. This differs from allowing a small probability of error,
+even one that tends to zero as messages become longer.
+
+For the five-cycle $C_5$, at most two single symbols can be used without
+confusion, yet five messages can be sent using two symbols each. Repeating
+this construction gives an effective rate of $\sqrt5$ choices per use.
+The difficult direction is proving that no longer code can improve that rate.
+Lov\'asz settled this in 1979 by introducing the graph parameter
+$\tht(G)$, now called the Lov\'asz theta number \cite[Sections I--II]{lovasz}.
+
+The proof has two parts with different jobs. A code proves that a rate is
+possible. A geometric representation proves that larger rates are impossible.
+In the second part, distinguishable symbols receive perpendicular vectors,
+Bessel's inequality bounds their number, and tensor products make that bound
+work at every word length. We develop each step before combining them.
+
+\section{From a channel to a graph}
+\subsection{Confusable symbols and independent sets}
+Throughout, $G=(V,E)$ is a nonempty finite simple undirected graph. The set $V$
+contains the input symbols. An edge $\{v,w\}\in E$ means that the two
+\emph{distinct} symbols $v$ and $w$ can be confused. We write $v\sim w$ for
+adjacency. Thus an edge represents possible confusion, rather than a pair we
+would like to use together.
+
+An \emph{independent set} is a subset $S\subseteq V$ containing no adjacent
+pair. Its independence number is
+\[
+\alpha(G)=\max\{|S|:S\subseteq V\text{ is independent}\}.
+\]
+Here $|S|$ denotes the number of elements of $S$. An independent set is exactly
+a zero-error code for one use of the channel.
+
+Label the vertices of $C_5$ by $0,1,2,3,4$ in cyclic order. Arithmetic on these
+labels is modulo $5$, so $4$ is adjacent to $0$. The set $\{0,2\}$ is
+independent. To see that three vertices cannot be independent, start with any
+chosen vertex. Its two neighbors are excluded, and the two remaining vertices
+are adjacent to one another. At most one of them can be added. Therefore
+\begin{equation}\label{eq:alpha-five}
+\alpha(C_5)=2.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.93,every node/.style={font=\small}]
+\foreach \j in {0,...,4}{\coordinate (p\j) at ({90-72*\j}:1.05);}
+\draw[line width=.7pt] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \j in {0,...,4}{\node[circle,draw,fill=white,inner sep=3pt] at (p\j) {$\j$};}
+\node[circle,draw,fill=black!14,inner sep=3pt] at (p0) {$0$};
+\node[circle,draw,fill=black!14,inner sep=3pt] at (p2) {$2$};
+\node[align=left,right,text width=8cm] at (2,0) {The shaded vertices form a code of size two.\\[5pt]
+Only direct edges represent confusion. A path from $0$ to $2$ does not make those symbols confusable.};
+\end{tikzpicture}
+\caption{The confusion graph $C_5$ and an independent set.}
+\label{fig:pentagon}
+\end{figure}
+
+\subsection{Words and strong graph powers}
+Assume the same channel is used repeatedly, with no memory between uses. A
+length-$k$ word is a tuple $x=(x_1,\ldots,x_k)\in V^k$. Two distinct words
+$x$ and $y$ can be confused precisely when
+\begin{equation}\label{eq:confusable}
+\text{for every }i\in\{1,\ldots,k\},\qquad
+x_i=y_i\quad\text{or}\quad x_i\sim y_i.
+\end{equation}
+Equivalently, the words are distinguishable if \emph{at least one} position
+contains distinct nonadjacent symbols. For example, $(0,0)$ and $(1,2)$ are
+distinguishable in $C_5$: the first position is ambiguous, but the second is not.
+
+The \emph{strong power} $G^k$ is the graph on $V^k$ whose edges join distinct
+words satisfying \eqref{eq:confusable}. This notation always denotes a strong
+graph power here, not a matrix power or a graph defined by path distances.
+A zero-error code of length $k$ is an independent set in $G^k$. Consequently,
+\[
+\alpha(G^k)=\text{largest number of distinguishable messages of length }k.
+\]
+
+\subsection{Measuring the rate}
+A code with $M$ words of length $k$ has effective rate $M^{1/k}$ choices per
+channel use: this is the number $r$ for which $r^k=M$. In bits per use, the
+same rate is $k^{-1}\log_2 M$. Taking a root, rather than dividing $M$ by $k$,
+accounts for the fact that independent choices multiply.
+
+\begin{definition}[Shannon capacity]
+The Shannon capacity of $G$ is
+\begin{equation}\label{eq:capacity}
+\Theta(G)=\sup_{k\geq1}\alpha(G^k)^{1/k}.
+\end{equation}
+\end{definition}
+Thus $\log_2\Theta(G)$ is the corresponding zero-error capacity in bits per
+use. The length-one term gives $\alpha(G)\leq\Theta(G)$, while the number of
+available words gives $\Theta(G)\leq |V|$.
+
+It is useful to check why this supremum also describes the long-term rate.
+Let $a_k=\alpha(G^k)$ and set $a_0=1$. Concatenating a code of length $k$
+with one of length $\ell$ gives
+\begin{equation}\label{eq:concat}
+a_{k+\ell}\geq a_k a_\ell.
+\end{equation}
+Indeed, two different concatenations differ in at least one of their two
+blocks, and that block contains a position separating the words.
+
+Fix $m\geq1$ and write $k=qm+r$, where $0\leq r<m$. Repeated use of
+\eqref{eq:concat}, together with $a_r\geq1$, yields
+\[
+a_k\geq a_m^q a_r\geq a_m^q,
+\qquad
+a_k^{1/k}\geq a_m^{q/k}.
+\]
+As $k\to\infty$, we have $q/k\to1/m$. Hence
+$\liminf_{k\to\infty}a_k^{1/k}\geq a_m^{1/m}$ for every $m$. Taking the
+supremum over $m$, and using $a_k^{1/k}\leq\Theta(G)$ for each $k$, proves
+\begin{equation}\label{eq:limit}
+\lim_{k\to\infty}\alpha(G^k)^{1/k}=\Theta(G).
+\end{equation}
+No monotonicity of the individual roots is needed for this argument.
+
+\section{Five messages from two symbols}
+Using $\{0,2\}$ independently in both positions gives four words in $C_5^2$.
+Shannon's construction does better \cite[p.~1]{lovasz}:
+\begin{equation}\label{eq:five-code}
+\code=\{(0,0),(1,2),(2,4),(3,1),(4,3)\}
+      =\{(i,2i):i\in\Z/5\Z\}.
+\end{equation}
+The second coordinate is chosen to distinguish pairs that the first coordinate
+does not distinguish.
+
+To verify this for every pair, take $i\ne j$ modulo $5$. Their difference is
+either $\pm1$ or $\pm2$. If $i-j\equiv\pm2$, the first coordinates are
+nonadjacent. If $i-j\equiv\pm1$, then
+\[
+2i-2j\equiv\pm2\pmod5,
+\]
+so the second coordinates are nonadjacent. In either case, some position
+separates the words. Thus $\code$ is independent in $C_5^2$ and
+\begin{equation}\label{eq:lower-five}
+\Theta(C_5)\geq\alpha(C_5^2)^{1/2}\geq\sqrt5>2.
+\end{equation}
+
+
+
+This gain persists at arbitrary scales. Choose one of the five words in each
+of $m$ successive two-symbol blocks. The resulting $5^m$ words of length $2m$
+are pairwise distinguishable by the concatenation argument. Their rate is
+$(5^m)^{1/(2m)}=\sqrt5$.
+
+The construction gives a lower bound, but it says nothing about whether a
+different code, perhaps at a much greater length, could do better. Checking
+finitely many lengths cannot settle that question. We need an upper bound
+that applies to all lengths at once.
+
+\Needspace{9\baselineskip}
+\section{A geometric bound that survives repetition}
+The argument in this section follows Lov\'asz \cite[Section II, p.~2]{lovasz}.
+The idea is to represent distinguishability by orthogonality, where a simple
+inequality can count how many messages fit.
+
+\subsection{Representations and a handle}
+An \emph{orthonormal representation} of $G$ assigns a unit vector
+$u_v\in\R^d$ to each $v\in V$, with the requirement
+\begin{equation}\label{eq:representation}
+v\ne w,\quad v\not\sim w
+\quad\Longrightarrow\quad \ip{u_v}{u_w}=0.
+\end{equation}
+The inner product is $\ip{x}{y}=\sum_j x_jy_j$ and
+$\norm{x}^2=\ip{x}{x}$. Only nonadjacent pairs are required to be
+perpendicular. Adjacent pairs may be perpendicular, but need not be.
+Representations always exist: assigning a different coordinate unit vector
+to every vertex satisfies all the requirements.
+
+Choose an additional unit vector $c$, called a \emph{handle}. The number
+$\ip{c}{u_v}^2$ is the squared length of the projection of $c$ onto the line
+spanned by $u_v$. For a representation and handle, define
+\begin{equation}\label{eq:T}
+T=\max_{v\in V}\frac{1}{\ip{c}{u_v}^2},
+\end{equation}
+where a zero denominator gives $+\infty$. If $T$ is finite, then
+$\ip{c}{u_v}^2\geq1/T$ for every vertex. This common lower bound on
+projections is what allows us to count an independent set.
+
+\begin{lemma}[Bessel's inequality]\label{lem:bessel}
+If $e_1,\ldots,e_s$ are pairwise orthogonal unit vectors and $c$ is a unit
+vector in the same Euclidean space, then
+\[
+\sum_{i=1}^s\ip{c}{e_i}^2\leq1.
+\]
+\end{lemma}
+\begin{proof}
+Put $b_i=\ip{c}{e_i}$ and $r=c-\sum_i b_i e_i$. Orthogonality gives
+$\ip{r}{e_j}=b_j-b_j=0$ for each $j$. Expanding the squared norm of
+$c=\sum_i b_i e_i+r$ therefore gives
+\[
+1=\norm{c}^2=\sum_{i=1}^s b_i^2+\norm{r}^2
+\geq\sum_{i=1}^s b_i^2.
+\qedhere
+\]
+\end{proof}
+
+If $S$ is independent in $G$, its vectors are pairwise orthogonal by
+\eqref{eq:representation}. Applying the lemma gives
+\begin{equation}\label{eq:count}
+\frac{|S|}{T}\leq\sum_{v\in S}\ip{c}{u_v}^2\leq1.
+\end{equation}
+Each codeword contributes at least $1/T$ to a sum that is at most $1$.
+It follows that $\alpha(G)\leq T$.
+
+\begin{definition}[Lov\'asz theta number]
+The theta number is the best bound obtained in this way:
+\begin{equation}\label{eq:theta}
+\tht(G)=\min_{(u_v),\,c}\ \max_{v\in V}\frac{1}{\ip{c}{u_v}^2}.
+\end{equation}
+The minimum ranges over all orthonormal representations of $G$ and all unit
+handles in finite-dimensional real Euclidean spaces.
+\end{definition}
+
+For completeness, the minimum exists. If $n=|V|$, all $n$ vertex vectors
+and the handle span a space of dimension at most $n+1$, so we can restrict to
+$\R^{n+1}$. The unit-length and orthogonality conditions define a closed
+subset of a product of unit spheres, hence a compact set. The continuous
+function $\min_v\ip{c}{u_v}^2$ attains a maximum there. This maximum is
+positive: take $u_v$ to be the $n$ coordinate unit vectors and
+$c=n^{-1/2}(1,\ldots,1,0)$, obtaining $1/n$. Its reciprocal is the minimum
+in \eqref{eq:theta}. In particular, $1\leq\tht(G)\leq n$.
+
+So far, we have bounded only $\alpha(G)$. A bound on one use does not
+automatically bound capacity: $C_5$ already showed why. The next step is the
+part that makes $\tht(G)$ useful for long messages.
+
+\subsection{Tensor products and whole words}
+For vectors $u\in\R^d$ and $v\in\R^e$, their tensor product
+$u\otimes v\in\R^{de}$ has coordinates $u_i v_j$, indexed by pairs $(i,j)$.
+For example, when both vectors have two coordinates,
+\[
+u\otimes v=(u_1v_1,u_1v_2,u_2v_1,u_2v_2).
+\]
+The property we need follows by factoring a double sum:
+\begin{align}
+\ip{u\otimes v}{x\otimes y}
+&=\sum_{i=1}^d\sum_{j=1}^e u_i v_j x_i y_j\notag\\
+&=\left(\sum_{i=1}^d u_i x_i\right)
+  \left(\sum_{j=1}^e v_j y_j\right)
+=\ip{u}{x}\ip{v}{y}.\label{eq:tensor}
+\end{align}
+In particular, tensor products of unit vectors are unit vectors. Also, one
+zero inner product among the factors makes the whole inner product zero.
+This matches the coding rule: one distinguishing position is enough.
+
+\begin{theorem}[Lov\'asz's capacity bound]\label{thm:capacity}
+For every nonempty finite simple undirected graph $G$,
+\begin{equation}\label{eq:sandwich}
+\alpha(G)\leq\Theta(G)\leq\tht(G).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first inequality follows from the length-one term in
+\eqref{eq:capacity}. For the second, fix a representation and handle with
+finite value $T$ as in \eqref{eq:T}. Given a word $x=(x_1,\ldots,x_k)$, set
+\[
+U_x=u_{x_1}\otimes\cdots\otimes u_{x_k},
+\qquad c_k=\underbrace{c\otimes\cdots\otimes c}_{k\text{ factors}}.
+\]
+Both have norm one by repeated application of \eqref{eq:tensor}.
+
+If $x$ and $y$ are distinct nonadjacent vertices of $G^k$, then for some
+position $j$ the symbols $x_j,y_j$ are distinct and nonadjacent in $G$.
+Their vectors are perpendicular, so
+\[
+\ip{U_x}{U_y}=\prod_{i=1}^k\ip{u_{x_i}}{u_{y_i}}=0.
+\]
+Thus the vectors $U_x$ form an orthonormal representation of $G^k$.
+Their squared projections onto the handle satisfy
+\[
+\ip{c_k}{U_x}^2=\prod_{i=1}^k\ip{c}{u_{x_i}}^2\geq T^{-k}.
+\]
+For any independent set $S$ in $G^k$, Bessel's inequality now gives
+\begin{equation}\label{eq:tensor-count}
+\frac{|S|}{T^k}\leq\sum_{x\in S}\ip{c_k}{U_x}^2\leq1.
+\end{equation}
+Hence $\alpha(G^k)\leq T^k$ for every $k$. Taking $k$th roots and the
+supremum over $k$ yields $\Theta(G)\leq T$. Finally, minimizing over the
+representation and handle gives $\Theta(G)\leq\tht(G)$.
+\end{proof}
+
+The same argument uses one collection of vectors to control every word
+length. It does not require us to find an independent set in any of the
+large graphs $G^k$.
+
+\section{The exact capacity of the pentagon}
+We already have $\Theta(C_5)\geq\sqrt5$. By Theorem~\ref{thm:capacity}, it
+remains to find one representation and handle with value $\sqrt5$.
+We use Lov\'asz's umbrella construction, expanding the trigonometry from
+\cite[Theorem 2, p.~2]{lovasz}.
+
+Choose five vectors whose endpoints are equally spaced around a horizontal
+circle, all at the same height. Write
+\begin{equation}\label{eq:umbrella}
+u_j=\bigl(r\cos(2\pi j/5),\ r\sin(2\pi j/5),\ h\bigr),
+\qquad c=(0,0,1),\qquad j=0,\ldots,4,
+\end{equation}
+where $r,h>0$ will be chosen. Think of the $u_j$ as ribs of an umbrella
+and $c$ as its vertical handle. We need to check the vector lengths, the
+nonedge condition, and the handle projections.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.45\linewidth}\centering
+\begin{tikzpicture}[x={(1.15cm,.15cm)},y={(-.2cm,.4cm)},z={(0cm,1.25cm)},>=Stealth,every node/.style={font=\small}]
+\pgfmathsetmacro{\rr}{2.1*sqrt(1-1/sqrt(5))}
+\pgfmathsetmacro{\hh}{2.1*pow(5,-.25)}
+\draw[black!40,samples=65,domain=0:360,variable=\t] plot ({\rr*cos(\t)},{\rr*sin(\t)},\hh);
+\foreach \j in {0,...,4}{
+\coordinate (v\j) at ({\rr*cos(72*\j)},{\rr*sin(72*\j)},\hh);
+\draw[black!45] (0,0,0)--(v\j);
+\fill (v\j) circle (1.3pt);}
+\draw[line width=1pt] (v0)--(0,0,0)--(v2);
+\draw[->,dashed] (0,0,0)--(0,0,2.1) node[above] {$c$};
+\node[right] at (v0) {$u_0$};\node[left] at (v2) {$u_2$};
+\node[below] at (0,0,0) {$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=1.2,every node/.style={font=\small}]
+\draw (0,0)--(1.6,0)--(1.6,1.4)--cycle;
+\draw (1.44,0)--(1.44,.16)--(1.6,.16);
+\node[below] at (.8,0) {$r$};
+\node[right] at (1.6,.7) {$h$};
+\node[above left] at (.8,.7) {$1$};
+\node[below] at (.8,-.5) {$r^2+h^2=1$};
+\end{tikzpicture}
+\end{minipage}
+\caption{The umbrella and the length condition for one rib. The left-hand
+picture is a projection of the three-dimensional construction; the angle
+between $u_0$ and $u_2$ is $90^\circ$ in space.}
+\label{fig:umbrella}
+\end{figure}
+
+\step{Unit lengths.}
+For every $j$, the identity $\cos^2 t+\sin^2 t=1$ gives
+$\norm{u_j}^2=r^2+h^2$. Thus the vectors are unit exactly when
+\begin{equation}\label{eq:unit-umbrella}
+r^2+h^2=1.
+\end{equation}
+
+\step{Orthogonality for nonedges.}
+Distinct nonadjacent labels differ by $\pm2$ modulo $5$. For any $i,j$,
+the cosine difference identity gives
+\[
+\ip{u_i}{u_j}=r^2\cos\bigl(2\pi(i-j)/5\bigr)+h^2.
+\]
+For nonadjacent labels, the cosine is $\cos(4\pi/5)=-\cos(\pi/5)$.
+Writing $a=\cos(\pi/5)$, the required inner product is therefore
+$-r^2a+h^2$. It vanishes when
+\[
+h^2=r^2a.
+\]
+Combining this with \eqref{eq:unit-umbrella} determines the parameters:
+\begin{equation}\label{eq:height}
+r^2=\frac1{1+a},\qquad h^2=\frac{a}{1+a}.
+\end{equation}
+
+\step{Evaluating the height.}
+To evaluate $a$, set $t=\pi/5$. Since $3t=\pi-2t$,
+\[
+4a^3-3a=\cos(3t)=-\cos(2t)=1-2a^2.
+\]
+Rearranging and factoring gives
+\[
+0=4a^3+2a^2-3a-1=(a+1)(4a^2-2a-1).
+\]
+Because $a=\cos(\pi/5)>0$, the appropriate root is
+$a=(1+\sqrt5)/4$. Substitution into \eqref{eq:height} gives
+\begin{equation}\label{eq:exactheight}
+h^2=\frac{1+\sqrt5}{5+\sqrt5}=\frac1{\sqrt5}.
+\end{equation}
+
+\step{The handle bound.}
+The vertical handle has $\ip{c}{u_j}=h$ for every $j$. Hence the value of
+this representation and handle is
+\[
+T=\max_j\frac1{\ip{c}{u_j}^2}=\frac1{h^2}=\sqrt5.
+\]
+Combining this upper bound with \eqref{eq:lower-five} proves the main result.
+
+\begin{theorem}[Lov\'asz, 1979]
+For the pentagon,
+\begin{equation}\label{eq:exact}
+\Theta(C_5)=\tht(C_5)=\sqrt5.
+\end{equation}
+\end{theorem}
+
+We obtain slightly more from the proof: for every $m\geq1$,
+\[
+5^m\leq\alpha(C_5^{2m})\leq(\sqrt5)^{2m}=5^m.
+\]
+Thus the repeated five-word code is optimal at every even length. The
+noninteger capacity is an asymptotic growth rate, not a claim that a single
+use can transmit a noninteger number of messages.
+
+\section{The same bound in matrix form}
+The geometric proof explains the pentagon, but finding a useful representation
+by inspection can be difficult. Lov\'asz's matrix formula turns the search
+into an optimization over real symmetric matrices \cite[Theorem 3,
+pp.~2--3]{lovasz}. We prove it here to make the connection between the
+geometric and spectral viewpoints explicit.
+
+Label the vertices of $G$ by $1,\ldots,n$. For a symmetric matrix $A$, write
+$\lambda_{\max}(A)$ for its largest eigenvalue. A symmetric matrix $B$ is
+\emph{positive semidefinite}, written $B\succeq0$, if
+$z^{\mathsf T}Bz\geq0$ for every real vector $z$.
+The spectral theorem gives
+\[
+\lambda I-A\succeq0
+\quad\Longleftrightarrow\quad \lambda\geq\lambda_{\max}(A),
+\]
+where $I$ is the identity matrix. We will also use that a positive semidefinite
+matrix is a Gram matrix: its entries can be written as inner products
+$B_{ij}=\ip{x_i}{x_j}$. Indeed, diagonalizing
+$B=Q\operatorname{diag}(\mu_i)Q^{\mathsf T}$ with $\mu_i\geq0$ gives
+$B=X^{\mathsf T}X$ by taking
+$X=\operatorname{diag}(\sqrt{\mu_i})Q^{\mathsf T}$; the columns of $X$
+are the required vectors.
+
+\begin{theorem}[Matrix formula]\label{thm:matrix}
+For every nonempty finite simple undirected graph $G$,
+\begin{equation}\label{eq:matrix}
+\tht(G)=\min_A\lambda_{\max}(A),
+\end{equation}
+where $A$ ranges over real symmetric $n\times n$ matrices satisfying
+\[
+A_{ij}=1\quad\text{if }i=j\text{ or if }i\ne j\text{ are nonadjacent in }G.
+\]
+Entries corresponding to edges are unrestricted.
+\end{theorem}
+\Needspace{10\baselineskip}
+\begin{proof}
+We convert a representation into a matrix and then a matrix into a
+representation. These two constructions give the two inequalities.
+
+\step{From vectors to a matrix.}
+Fix a representation and handle of finite value $T$, and put
+$a_i=\ip{c}{u_i}\ne0$. Define
+\[
+A_{ii}=1,\qquad
+A_{ij}=1-\frac{\ip{u_i}{u_j}}{a_i a_j}\quad(i\ne j).
+\]
+For nonadjacent $i,j$, the inner product is zero, so $A$ satisfies the
+required entry conditions. Set $z_i=c-u_i/a_i$ and let
+$B_{ij}=\ip{z_i}{z_j}$. Direct expansion gives
+\[
+B_{ij}=-1+\frac{\ip{u_i}{u_j}}{a_i a_j},\qquad
+B_{ii}=a_i^{-2}-1.
+\]
+The matrix $B$ is positive semidefinite because
+$x^{\mathsf T}Bx=\norm{\sum_i x_i z_i}^2\geq0$. Comparing diagonal
+and off-diagonal entries now yields
+\begin{equation}\label{eq:gramidentity}
+TI-A=B+\operatorname{diag}\bigl(T-a_1^{-2},\ldots,T-a_n^{-2}\bigr).
+\end{equation}
+Each diagonal term on the right is nonnegative by the definition of $T$.
+Thus $TI-A\succeq0$, giving $\lambda_{\max}(A)\leq T$. Applying this
+construction to an optimal representation shows that the matrix minimum
+is at most $\tht(G)$.
+
+\step{From a matrix to vectors.}
+Conversely, take an admissible $A$ and let $\lambda=\lambda_{\max}(A)$.
+Since the trace of $A$ is $n$, its eigenvalues average to $1$, so
+$\lambda\geq1$. The matrix $\lambda I-A$ is positive semidefinite.
+Choose vectors $x_1,\ldots,x_n$ satisfying
+\[
+\ip{x_i}{x_j}=\lambda\delta_{ij}-A_{ij},
+\]
+where $\delta_{ij}$ equals $1$ for $i=j$ and $0$ otherwise. Add a new
+unit direction $c$ perpendicular to all the $x_i$, and define
+\[
+u_i=\frac{c+x_i}{\sqrt\lambda}.
+\]
+Because $A_{ii}=1$, we have $\norm{x_i}^2=\lambda-1$, and therefore
+$\norm{u_i}^2=(1+\lambda-1)/\lambda=1$. For distinct nonadjacent
+$i,j$, we have $A_{ij}=1$, so
+\[
+\ip{u_i}{u_j}=\frac{1+\ip{x_i}{x_j}}{\lambda}
+=\frac{1-1}{\lambda}=0.
+\]
+This is a valid representation. Moreover,
+$\ip{c}{u_i}=1/\sqrt\lambda$ for every $i$, so its value is $\lambda$.
+Hence $\tht(G)\leq\lambda_{\max}(A)$ for every admissible $A$.
+Together with the first construction, this proves equality and attainment
+of the minimum in \eqref{eq:matrix}.
+\end{proof}
+
+Equivalently, one minimizes $t$ subject to the entry conditions on $A$ and
+the constraint $tI-A\succeq0$. This is a \emph{semidefinite program}:
+the objective and entry constraints are linear, while the matrix constraint
+requires nonnegative quadratic forms. The reformulation explains why theta
+is more accessible than optimizing codes over all word lengths.
+
+There are two concrete connections with the course. First, Bessel's
+inequality controls a sum of squared projections by a squared norm, and
+tensorization preserves this control on products. Second, the matrix formula
+uses an eigenvalue bound to control a combinatorial quantity. This is also a
+central idea in the spectral approach to Cheeger inequalities, although the
+matrices and the quantities being bounded are different. Here the analytic
+estimate ultimately controls how many distinguishable messages a code can
+contain.
+
+\section{Beyond the pentagon}
+\subsection{Why even cycles are easier}
+For the cycle $C_{2m}$, where $m\geq2$, the alternating vertices form an
+independent set of size $m$. Using those symbols in every position gives
+$m^k$ words of length $k$, and hence $\Theta(C_{2m})\geq m$.
+
+For the reverse bound, partition the vertices into adjacent pairs
+\[
+\{0,1\},\ \{2,3\},\ \ldots,\ \{2m-2,2m-1\}.
+\]
+Replace each symbol in a word by the label of the pair containing it. There
+are only $m^k$ possible label sequences. Two different words with the same
+label sequence have equal or adjacent symbols in every position, so they
+are confusable. A zero-error code can contain at most one word for each label
+sequence. Therefore $\alpha(C_{2m}^k)\leq m^k$ and
+\begin{equation}\label{eq:even}
+\Theta(C_{2m})=m.
+\end{equation}
+This is the clique-cover argument described in \cite[Section I]{lovasz}:
+an alternating independent set gives the same number as a partition into
+complete subgraphs. That matching count is unavailable for an odd cycle.
+
+\subsection{An upper bound is not always an exact answer}
+Lov\'asz's paper goes beyond $C_5$. In particular, it gives the formula
+\begin{equation}\label{eq:odd}
+\tht(C_n)=\frac{n\cos(\pi/n)}{1+\cos(\pi/n)}
+\qquad(n\geq3\text{ odd})
+\end{equation}
+in \cite[Corollary 5, p.~5]{lovasz}. We quote this general evaluation rather
+than reproduce its spectral calculation. Together with
+Theorem~\ref{thm:capacity}, it gives an upper bound on every odd cycle's
+capacity. Equality for $C_5$ needed something extra: a code whose rate
+matched that upper bound.
+
+The umbrella picture is also special to the pentagon. If the same equally
+spaced, common-height construction is tried for $C_7$, nonadjacent labels can
+have cyclic distances $2$ and $3$. Orthogonality would require both
+\[
+r^2\cos(4\pi/7)+h^2=0,
+\qquad r^2\cos(6\pi/7)+h^2=0.
+\]
+The two cosines are different, forcing $r=0$ and then $h=0$, contrary to
+unit length. This rules out that particular construction, not the existence
+of other representations or the general theta bound.
+
+\subsection{A later improvement: a code for the seven-cycle}
+Polak and Schrijver \cite{polak} constructed an independent set of size $367$
+in $C_7^5$, proving
+\begin{equation}\label{eq:polak}
+\Theta(C_7)\geq367^{1/5}>3.2578.
+\end{equation}
+Their paper appeared in 2019, following a 2018 preprint. This is a historical
+improvement, not a claim about the current record.
+
+Their construction begins in a larger circular graph. In $C_{k,N}$, the
+vertices are residues modulo $N$, and distinct residues are adjacent when
+their cyclic distance is less than $k$. Proposition 2.1 of their paper gives
+the $382$-word independent set
+\[
+\{t(1,7,7^2,7^3,7^4):t\in\Z/382\Z\}
+\quad\text{in }C_{108,382}^5.
+\]
+Their Section 3 translates and rounds these words to seven symbols, removes
+conflicting words, and extends the remaining code by computer. The resulting
+code has $327+40=367$ words and is listed explicitly in their appendix.
+We quote the construction; the capacity implication in \eqref{eq:polak}
+follows directly from \eqref{eq:capacity}.
+
+The distinction between finding a code and checking it is useful here.
+For words over $\Z/7\Z$, a pair is confusable exactly when every coordinate
+difference belongs to $\{0,1,6\}$. A proposed code can therefore be verified
+using only integer arithmetic. The accompanying verification script checks
+the published $367$ words against this condition for all
+$\binom{367}{2}=67{,}161$ pairs. This reproduces a known lower bound;
+it does not prove optimality of that code.
+
+For comparison, the upper bound from \eqref{eq:odd} is
+\[
+\Theta(C_7)\leq\tht(C_7)
+=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}\approx3.317667.
+\]
+Thus this construction and Lov\'asz's bound leave a gap. The two methods
+answer different questions: one exhibits achievable messages, while the
+other restricts every possible code. An exact capacity calculation requires
+those two conclusions to meet.
+
+\section{A small computational improvement}\label{sec:personal}
+I used GPT Astra through OpenAI Codex to search for a small improvement to
+Sparks's public $C_{11}$ construction of 7 December 2026 \cite{sparks}.
+Adding sixteen product tuples to its length-$213$ code gives
+\mbox{$\Theta(C_{11})>5.2955695944469659$}, an increase of about
+$7.84\times10^{-10}$ over the starting rate of approximately $5.2955695936633107$.
+Two separately written programs checked the certificate using exact integer
+arithmetic. This is a small refinement of an existing construction and has
+not undergone external review. The code, certificate, and proof are available at
+\href{https://github.com/SudaisArif/shannon-capacity-c11}{github.com/SudaisArif/shannon-capacity-c11}.
+
+\section*{AI-use disclosure}
+I used OpenAI Codex for drafting, proof expansions, LaTeX, diagrams, and
+verification code, and GPT Astra for the computational search. Generated prose
+and code are incorporated. Claims were checked against the cited sources and
+by exact computation during AI-assisted preparation; my own final review
+remains to be completed before submission.
+
+\begin{thebibliography}{9}
+\bibitem{lovasz}
+L. Lov\'asz, \emph{On the Shannon capacity of a graph},
+IEEE Transactions on Information Theory \textbf{25} (1979), no.~1, 1--7.
+\href{https://doi.org/10.1109/TIT.1979.1055985}{doi:10.1109/TIT.1979.1055985}.
+
+\bibitem{polak}
+S. Polak and A. Schrijver, \emph{New lower bound on the Shannon capacity of
+$C_7$ from circular graphs}, Information Processing Letters \textbf{143}
+(2019), 37--40.
+\href{https://doi.org/10.1016/j.ipl.2018.11.006}{doi:10.1016/j.ipl.2018.11.006}.
+Preprint: \href{https://arxiv.org/abs/1808.07438}{arXiv:1808.07438v2} (2018).
+
+\bibitem{shannon}
+C. E. Shannon, \emph{The zero error capacity of a noisy channel},
+IRE Transactions on Information Theory \textbf{2} (1956), no.~3, 8--19.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{doi:10.1109/TIT.1956.1056798}.
+\bibitem{sparks}
+Sparks, \emph{falsifai-c11-shannon-capacity}, public computational supplement,
+7 December 2026. \href{https://github.com/zpsparks2026/falsifai-c11-shannon-capacity/tree/943623aa0a4b401e03608f02ffb0b1026673ce4c}{Pinned source certificate and construction}.
+\end{thebibliography}
+\end{document}

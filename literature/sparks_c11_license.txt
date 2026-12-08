@@ -1,0 +1,6 @@
+# Rights and attribution
+
+This release is the author's authorized public mathematical supplement. Existing upstream material retains its applicable Apache License 2.0 terms and attribution. See [upstream/LICENSE](upstream/LICENSE) and [upstream/NOTICE](upstream/NOTICE). The adapted Lean theorem and generated derivative proof materials retain applicable upstream notices; the files under lean/ are modified for the S037/S038 witness rather than the upstream construction.
+
+No new blanket license is asserted over third-party material or proprietary falsIF.ai infrastructure, software, patents, or private research logs. Newly authored explanatory text and mathematical artifacts are publicly disclosed for verification and scholarly citation; no additional blanket licensing grant is asserted here. This release contains no private application code or credentials.
+

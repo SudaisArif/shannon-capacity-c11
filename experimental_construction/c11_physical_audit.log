@@ -1,0 +1,119 @@
+{
+  "certificate": "theory/sparks_internal_candidate.json",
+  "direct_physical_expansion": true,
+  "valid": true,
+  "families": [
+    {
+      "node": "n1",
+      "label": 1,
+      "physical_words": 16129,
+      "neighborhood_points_checked": 11758041
+    },
+    {
+      "node": "n1",
+      "label": 2,
+      "physical_words": 9,
+      "neighborhood_points_checked": 6561
+    },
+    {
+      "node": "n1",
+      "label": 3,
+      "physical_words": 2367,
+      "neighborhood_points_checked": 1725543
+    },
+    {
+      "node": "n1",
+      "label": 5,
+      "physical_words": 1143,
+      "neighborhood_points_checked": 833247
+    },
+    {
+      "node": "n1",
+      "label": 6,
+      "physical_words": 45,
+      "neighborhood_points_checked": 32805
+    },
+    {
+      "node": "n1",
+      "label": 7,
+      "physical_words": 162,
+      "neighborhood_points_checked": 118098
+    },
+    {
+      "node": "n1",
+      "label": 9,
+      "physical_words": 20164,
+      "neighborhood_points_checked": 14699556
+    },
+    {
+      "node": "n1",
+      "label": 15,
+      "physical_words": 834,
+      "neighborhood_points_checked": 607986
+    },
+    {
+      "node": "n1",
+      "label": 22,
+      "physical_words": 408,
+      "neighborhood_points_checked": 297432
+    },
+    {
+      "node": "n1",
+      "label": 23,
+      "physical_words": 426,
+      "neighborhood_points_checked": 310554
+    },
+    {
+      "node": "n1",
+      "label": 29,
+      "physical_words": 852,
+      "neighborhood_points_checked": 621108
+    },
+    {
+      "node": "n1",
+      "label": 30,
+      "physical_words": 1143,
+      "neighborhood_points_checked": 833247
+    },
+    {
+      "node": "n1",
+      "label": 31,
+      "physical_words": 9,
+      "neighborhood_points_checked": 6561
+    },
+    {
+      "node": "n1",
+      "label": 32,
+      "physical_words": 9,
+      "neighborhood_points_checked": 6561
+    },
+    {
+      "node": "n1",
+      "label": 33,
+      "physical_words": 426,
+      "neighborhood_points_checked": 310554
+    },
+    {
+      "node": "n1",
+      "label": 42,
+      "physical_words": 81,
+      "neighborhood_points_checked": 59049
+    },
+    {
+      "node": "n1",
+      "label": 47,
+      "physical_words": 453,
+      "neighborhood_points_checked": 330237
+    },
+    {
+      "node": "n1",
+      "label": 55,
+      "physical_words": 18,
+      "neighborhood_points_checked": 13122
+    }
+  ],
+  "total_physical_words": 44678,
+  "total_neighborhood_points": 32570262,
+  "elapsed_seconds": 1.3225793838500977,
+  "limitation": "Direct expansion checks n1 only, not the enormous213Droot; full root uses exact recursive proof."
+}

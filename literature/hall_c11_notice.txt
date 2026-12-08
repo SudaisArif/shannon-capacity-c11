@@ -1,0 +1,26 @@
+The ShannonBounds modules Defs, Lift, Flatten and Layered are derived from
+Lean-verified lower bounds for the Shannon capacity of odd cycles
+by Pjotr Buys, Sven Polak and Jeroen Zuiddam.
+Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam. All rights reserved.
+Licensed under Apache License 2.0. See LICENSE.
+
+Upstream repository: https://github.com/spectra-research/shannon-capacity-lean
+Revision: aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65
+Original files: ShannonBounds/{Defs,Lift,Flatten,Layered}.lean
+Original toolchain: Lean and Mathlib v4.32.2
+Local port: Lean and Mathlib v4.36.0
+The port updates deprecated names and typeclass binders.
+The additional shannonCapacity_ge_multiCode corollary composes the original
+le_indepNum_multiCode and shannonCapacity_ge_root theorems.
+
+The 58-family base and finite substitution system derive from Matthew Protti's
+C11 Shannon capacity lower bound, release v0.5.0, under the Apache License,
+Version 2.0. Copyright 2026 Matthew Protti for the upstream contribution.
+The new certificate enlarges two internal substitutions and the terminal code.
+The comparison uses the full published R10 cardinality.
+https://github.com/matthewprotti/c11-shannon-capacity-lower-bound/releases/tag/v0.5.0
+
+Original Protti attribution files are in baseline/protti/. Pinned source
+locations and digests are recorded in baseline/SOURCES.tsv. The classical cube
+packing is due to Baumert, McEliece, Rodemich, Rumsey, Stanley and Taylor.
+

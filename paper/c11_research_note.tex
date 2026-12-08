@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A small certificate refinement for\\the Shannon capacity of the eleven-cycle}
+\author{Sudais Arif\\\small AI-assisted computational research note}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from a public recursive construction of an independent set in
+$C_{11}^{213}$, we add sixteen product tuples while preserving all exact
+family-separation relations. The resulting rate is strictly greater than
+$5.295569594446965956176085820352$. This improves the pinned starting
+construction by approximately $7.84\times10^{-10}$. The certificate is
+verified from its physical base words by two separately written programs.
+This is a modest computational refinement; external review and a definitive
+novelty assessment remain outstanding.
+\end{abstract}
+
+\section{The result and its scope}
+For $x,y\in(\Z/11\Z)^d$, say that $x$ and $y$ are \emph{confusable} if
+$x_i-y_i\in\{0,1,10\}$ for every coordinate $i$. This relation includes
+$x=y$. An independent set contains no confusable pair of distinct words.
+A set of $M$ independent words at length $d$ proves
+$\Theta(C_{11})\geq M^{1/d}$.
+
+The starting certificate is Sparks's public construction of 7 December 2026
+\cite{sparks}. Its dimension is $213$ and its rate is
+\[
+5.295569593663310722616297328200\ldots.
+\]
+It was the strongest public $C_{11}$ lower-bound certificate located in our
+search on 8 December. This is a statement about that search, not a claim
+that every unpublished or unindexed construction has been excluded.
+
+Our modified certificate has the same dimension and exact cardinality
+\begin{center}\small\ttfamily
+1560992519527669215557554370960691605574400483967369211250\\
+8847256297275188725374719303349107831171969700738288716388\\
+050412706128748014319417531566351312102
+\end{center}
+where the three lines are concatenated to form a single integer $M$.
+Integer arithmetic proves the strict enclosure
+\begin{equation}\label{eq:interval}
+5.295569594446965956176085820352
+< M^{1/213}
+< 5.295569594446965956176085820353.
+\end{equation}
+In particular, $\Theta(C_{11})$ is greater than the left endpoint.
+The upper endpoint in \eqref{eq:interval} bounds this construction's rate,
+\emph{not} the unknown Shannon capacity.
+
+The base words and existing recursive tables are prior work. Context-specific
+optimization is also present in Sparks's construction. The contribution here
+is the particular sixteen-tuple extension, with its search and verification
+code; the general method is not claimed as a new invention.
+
+\section{What the certificate represents}
+Each node $v$ of a finite directed acyclic graph contains families of words
+$\F_v(a)$ indexed by labels $a$. Leaves are explicit sets of words of length
+three. At an internal node with children $v_1,\ldots,v_r$, a finite table
+$T_v(a)$ specifies
+\begin{equation}\label{eq:union}
+\F_v(a)=\bigcup_{t\in T_v(a)}
+\bigl(\F_{v_1}(t_1)\times\cdots\times\F_{v_r}(t_r)\bigr).
+\end{equation}
+Products mean concatenation in separate coordinate blocks. Repeated children
+still denote separate copies of those blocks. We call each product a
+\emph{rectangle}. Empty rectangles are discarded.
+
+Define $C_v(a,b)$ to mean that some word in $\F_v(a)$ is confusable with
+some word in $\F_v(b)$. Write $S_v(a,b)=\neg C_v(a,b)$ for separation.
+Different families at one node may overlap; the certificate never assumes
+that every pair of labels describes disjoint sets.
+
+\begin{lemma}[Exact propagation]
+At an internal node,
+\[
+C_v(a,b)=
+\bigvee_{t\in T_v(a),\,s\in T_v(b)}
+\ \bigwedge_{i=1}^r C_{v_i}(t_i,s_i).
+\]
+\end{lemma}
+\begin{proof}
+A confusable pair of parent words belongs to two rectangles. In every block,
+its components witness the corresponding child conflict. Conversely, if
+every child conflict is true for two rectangles, choose a witnessing pair
+in each block. Concatenating these choices produces a confusable pair of
+parent words. The independent choices are permitted by the Cartesian-product
+definition of a rectangle.
+\end{proof}
+
+\begin{lemma}[Independence and counting]
+Suppose all child families are independent and any two distinct supported
+tuples in a row $T_v(a)$ are separated in at least one child block. Then
+$\F_v(a)$ is independent and
+\begin{equation}\label{eq:count}
+|\F_v(a)|=\sum_{t\in T_v(a)}\prod_{i=1}^r |\F_{v_i}(t_i)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Within a rectangle, two distinct words differ in a child block, whose
+independence separates them. Across distinct rectangles, the assumed
+separated block rules out confusion. It also rules out overlap: a common
+word would be confusable with itself. Thus the union is disjoint, and the
+sum of product cardinalities is exact.
+\end{proof}
+
+Induction from the explicit base words now verifies both the terminal
+independent set and its size, without expanding its enormous list of words.
+The stored legacy separation table is not a premise of the independent
+verifiers; all actual relations are recalculated from the base words.
+
+\section{The sixteen additions}
+A new rectangle may be added to an already nonempty family $\F_v(a)$ if it
+is separated from that family's existing rectangles and from every existing
+family $\F_v(b)$ for which $S_v(a,b)$ is true. New rectangles added together
+must satisfy the corresponding pairwise conditions as well.
+
+These checks preserve independence and every previously true separation.
+A previously false separation stays false because its witnessing words
+remain present. The families' nonempty supports are also unchanged.
+Consequently, the exact relation at the modified node is unchanged.
+The propagation lemma then preserves the relations at every ancestor;
+only their cardinalities can increase.
+
+The search enumerated supported child-label tuples and accepted compatible
+additions in descending local rectangle weight. The accepted additions are
+distributed as follows; the full tuples are in \texttt{data/c11\_patch.json}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Node & \texttt{n5} & \texttt{n9} & \texttt{n10} & \texttt{n30}\\
+Added tuples & 5 & 2 & 7 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+No tuple is removed. No terminal tuple or supported label is added.
+Recomputing \eqref{eq:count} gives $M$. The new integer is strictly greater
+than the baseline integer, which proves a strict rate improvement because
+the dimensions agree. For the decimal enclosure, with $q$ the integer
+formed by deleting the decimal point from the lower endpoint in
+\eqref{eq:interval}, the verifier checks
+\[
+q^{213}<M\,10^{30\cdot213}<(q+1)^{213}.
+\]
+
+\section{Reproduction, attribution, and limitations}
+The companion folder contains the patch, immutable source revision and
+checksums, deterministic search, two separate exact verifiers, corruption
+tests, and a proposed paper insertion. From that folder, run
+\begin{quote}\small\ttfamily
+python3 src/build\_candidate.py --fetch\\
+python3 src/verify\_certificate.py theory/sparks\_internal\_candidate.json\\
+\hspace*{1em}--compare literature/sparks\_c11\_certificate.json\\
+python3 src/audit\_latest.py
+\end{quote}
+The second command is one command continued across two printed lines.
+All C11 verification uses standard-library Python and exact integer
+arithmetic. An additional direct six-dimensional expansion checked the
+first product node. None of these checks is a new Lean formalization or
+external human peer review.
+
+A separate C7 search found no improvement within its documented classes of
+factor additions and exchanges. An earlier improvement of an older Hall
+certificate was also found, but was superseded by newer public work and
+is retained only as experiment history. Neither is presented as a record.
+
+OpenAI Codex was used for the search, code, source audit, independent
+verification implementations, and this note. The author must review and
+understand the construction before incorporating a claim into the final
+paper. The public source construction and its inherited contributions are
+credited in the repository's source audit and third-party notices.
+
+\begin{thebibliography}{9}
+\bibitem{sparks}
+Sparks, \emph{falsifai-c11-shannon-capacity}, public computational supplement,
+7 December 2026. Certificate at immutable revision
+\texttt{943623aa0a4b401e03608f02ffb0b1026673ce4c}.
+\href{https://github.com/zpsparks2026/falsifai-c11-shannon-capacity/tree/943623aa0a4b401e03608f02ffb0b1026673ce4c}{Source repository and construction description}.
+\end{thebibliography}
+\end{document}

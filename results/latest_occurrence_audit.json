@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "verification": "separate occurrence-bitset replay",
+  "results": [
+    {
+      "file": "literature/sparks_c11_certificate.json",
+      "M": "15609924703245339893984806083857259279882332157558635066777799255021926625201087021646621462775492801573546067359710286093618411557986458485991942940970339",
+      "checks": {
+        "base_independence_pairs": 13852,
+        "supported_rectangle_occurrences": 8385,
+        "node_conflict_entries": 100921,
+        "dimension": 213
+      },
+      "sha256": "fd5f79d1a7091ed75ffa046fbf13871e4f02d880528bc4ad7e0c2867490e1f05"
+    },
+    {
+      "file": "theory/sparks_internal_candidate.json",
+      "M": "15609925195276692155575543709606916055744004839673692112508847256297275188725374719303349107831171969700738288716388050412706128748014319417531566351312102",
+      "checks": {
+        "base_independence_pairs": 13852,
+        "supported_rectangle_occurrences": 8401,
+        "node_conflict_entries": 100921,
+        "dimension": 213
+      },
+      "sha256": "42eba310b29c3139dc3dce191b68c449b3413e2dfc044295661418ca6d593867"
+    }
+  ],
+  "strict_comparison_and_enclosure": true
+}

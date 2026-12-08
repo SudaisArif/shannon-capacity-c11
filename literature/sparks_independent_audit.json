@@ -1,0 +1,159 @@
+{
+  "status": "PASS: independent exact symbolic replay",
+  "scope": "Computational verification, not a Lean formalization or external human review; publication novelty is a separate literature question.",
+  "baseline": "Zach Sparks Dec 7 2026 pinned commit 943623aa0a4b401e03608f02ffb0b1026673ce4c",
+  "baseline_M": "15609924703245339893984806083857259279882332157558635066777799255021926625201087021646621462775492801573546067359710286093618411557986458485991942940970339",
+  "new_M": "15609925195276692155575543709606916055744004839673692112508847256297275188725374719303349107831171969700738288716388050412706128748014319417531566351312102",
+  "gain_M": "492031352261590737625749656775861672682115057045731048001275348563524287697656727645055679168127192221356677764319087717190027860931539623410341763",
+  "dimension": 213,
+  "candidate_sha256": "42eba310b29c3139dc3dce191b68c449b3413e2dfc044295661418ca6d593867",
+  "baseline_sha256": "fd5f79d1a7091ed75ffa046fbf13871e4f02d880528bc4ad7e0c2867490e1f05",
+  "strict_root_lower_numerator": "5295569594446965956176085820352",
+  "strict_root_upper_numerator": "5295569594446965956176085820353",
+  "root_denominator": "1000000000000000000000000000000",
+  "baseline_counts": {
+    "base_independence_pairs": 13852,
+    "supported_rectangle_occurrences": 8385,
+    "node_conflict_entries": 100921,
+    "dimension": 213
+  },
+  "candidate_counts": {
+    "base_independence_pairs": 13852,
+    "supported_rectangle_occurrences": 8401,
+    "node_conflict_entries": 100921,
+    "dimension": 213
+  },
+  "table_changes": [
+    {
+      "table": "n10",
+      "row": 47,
+      "removed": [],
+      "added": [
+        [
+          46,
+          47,
+          46
+        ]
+      ]
+    },
+    {
+      "table": "n10",
+      "row": 55,
+      "removed": [],
+      "added": [
+        [
+          11,
+          46,
+          46
+        ],
+        [
+          11,
+          55,
+          11
+        ],
+        [
+          46,
+          2,
+          46
+        ],
+        [
+          46,
+          15,
+          11
+        ],
+        [
+          46,
+          46,
+          11
+        ],
+        [
+          46,
+          55,
+          46
+        ]
+      ]
+    },
+    {
+      "table": "n30",
+      "row": 15,
+      "removed": [],
+      "added": [
+        [
+          1,
+          46,
+          46
+        ],
+        [
+          10,
+          46,
+          46
+        ]
+      ]
+    },
+    {
+      "table": "n5",
+      "row": 47,
+      "removed": [],
+      "added": [
+        [
+          49,
+          43,
+          25
+        ],
+        [
+          57,
+          49,
+          25
+        ],
+        [
+          57,
+          49,
+          28
+        ]
+      ]
+    },
+    {
+      "table": "n5",
+      "row": 55,
+      "removed": [],
+      "added": [
+        [
+          49,
+          23,
+          25
+        ],
+        [
+          49,
+          23,
+          28
+        ]
+      ]
+    },
+    {
+      "table": "n9",
+      "row": 35,
+      "removed": [],
+      "added": [
+        [
+          54,
+          4,
+          22
+        ]
+      ]
+    },
+    {
+      "table": "n9",
+      "row": 47,
+      "removed": [],
+      "added": [
+        [
+          54,
+          4,
+          42
+        ]
+      ]
+    }
+  ],
+  "inductive_justification": "Independent base families. Each node family is a disjoint union of independent Cartesian products because distinct supported boxes have a separated coordinate. Closed-conflict matrices are recalculated exactly per node, including equality.",
+  "baseline_bytes_exact_to_upstream_git_blob": true
+}

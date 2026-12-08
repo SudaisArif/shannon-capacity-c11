@@ -1,0 +1,44 @@
+INDEPENDENT CONSTRUCTION AUDIT: C11 CANDIDATE
+8 December 2026
+
+Candidate audited:
+  theory/sparks_internal_candidate.json
+  SHA-256 6da4399b8388c1216593796bf08ce624485c52332197bc7ffc66e18863efa0bb
+
+The project's independently implemented verifier passed this certificate and
+the latest supplied Sparks baseline, computing physical base compatibility
+instead of trusting the certificate's global label relation. It proves a strict
+integer cardinality improvement in the same dimension 213. See
+c11_independent_audit.json for the exact integers and a certified 30-place root
+interval. The lower endpoint is 5.295569594446965956176085820352.
+
+Mathematical audit of the verifier:
+  1. Every base family is explicitly checked independent in the strong power
+     of the 11-cycle, including range and duplicate checks.
+  2. Base cross-family conflict includes equality of words.
+  3. Two nonempty Cartesian rectangles have a conflicting pair of words iff
+     each coordinate block has a conflicting pair. The witnesses can be chosen
+     independently in the blocks; the Cartesian product imposes no additional
+     relation between choices. The recursive conflict calculation is therefore
+     exact, not merely a sufficient separation test.
+  4. Each rectangle is independent because every child family is independent.
+  5. Every pair of distinct supported rectangles in one union is separated.
+     Since equality counts as conflict, separation also implies disjointness.
+     Consequently sum-of-products cardinalities count physical words exactly,
+     even though different families elsewhere in the DAG may overlap.
+  6. Empty rectangles are discarded before checking separation and counting.
+  7. Summing child dimensions under concatenation gives dimension 213. The
+     final one-family state is therefore a genuine independent set in C11^213.
+
+An additional implementation, audit_c11_physical.py, imports neither search
+code nor the verifier. It directly expands all nonempty families at node n1
+into six-coordinate words. It confirmed disjointness and independence of
+44,678 family-word memberships by checking 32,570,262 closed-neighborhood
+points. This direct physical test is deliberately limited to n1; the enormous
+terminal code relies on the exact recursive argument above.
+
+No mathematical flaw was identified in the count/separation argument for the
+audited certificate. This is an AI-assisted audit, not independent human peer
+review or a Lean proof. Novelty and strongest-known status require the separate
+literature comparison. The gain is small and must not be called a solution of
+the Shannon-capacity problem or a major breakthrough.

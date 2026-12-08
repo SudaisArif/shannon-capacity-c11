@@ -1,0 +1,78 @@
+EXACT COMPATIBILITY AND SAFE AUGMENTATION
+8 December 2026. The general technique is not claimed to be new.
+
+For a node v and label a, let F_v(a) be its finite word family. Let C_v(a,b)
+mean that some pair in F_v(a) x F_v(b) is confusable, INCLUDING equal words.
+Let S_v(a,b) be its negation. Empty families have C=false against everything;
+nonempty families have C_v(a,a)=true, even when internally independent.
+
+EXACT PROPAGATION LEMMA
+If v has children v_i and table rows T_v(a), then
+ F_v(a) = UNION_{t in T_v(a)} PRODUCT_i F_{v_i}(t_i), and
+ C_v(a,b) = OR_{t in T_v(a),s in T_v(b)} AND_i C_{v_i}(t_i,s_i).
+Proof: a parent confusable pair witnesses each child predicate. Conversely,
+choose a witnessing pair independently in every child and concatenate them.
+The product structure ensures these choices form a pair in the two rectangles.
+Leaves are checked directly using coordinate differences modulo 11.
+
+INDEPENDENCE AND EXACT COUNTING
+Products of independent child families are independent. If every two distinct
+tuples in one row are separated at some child coordinate, their rectangles
+have no confusable pair. They are disjoint too, because equality counts as
+confusability. Thus the union is independent with exact size
+ w_v(a) = SUM_{t in T_v(a)} PRODUCT_i w_{v_i}(t_i).
+Different output families MAY overlap. The computation never assumes they
+are disjoint: cross-family overlap is included in the compatibility predicate.
+Induction certifies the terminal family without explicitly expanding it.
+
+SAFE INTERNAL AUGMENTATION LEMMA
+Only add positive-weight tuples to ALREADY NONEMPTY output rows. For a new
+tuple x in row a, require separation from every existing tuple in row a and
+from every existing tuple in every row b for which S_v(a,b) is true. New
+additions to the same row or separated output rows must also be separated.
+Then each row remains independent, with its count increased by the relevant
+rectangle weights. Previously true separations remain true by those checks.
+Previously false separations remain false because their original witnesses
+remain present. Restricting to nonempty rows preserves diagonal predicates
+and the support of the weight vector. Hence the ENTIRE exact separation
+matrix at v is unchanged. At every ancestor the supported tuples and child
+relations are unchanged, so all independence and separation facts persist.
+Only exact integer cardinalities change, monotonically.
+
+IMPLEMENTATION
+The independent dynamic_separation.py computes base predicates from explicit
+words and all node predicates using the exact recursion above. For Sparks,
+check_global=False is essential: the old fixed label relation need not hold
+in each context. No mathematical validity check relies on that legacy matrix.
+internal_augmentation.py enumerates all products of supported child labels,
+tests the augmentation conditions, selects additions in descending local
+rectangle weight, and re-verifies the complete certificate after every batch.
+It asserts that every exact node separation matrix is unchanged.
+
+RESULT
+Applied to Sparks commit 943623aa0a4b401e03608f02ffb0b1026673ce4c (7 Dec 2026),
+16 tuples are added: n5 receives 5, n9 receives 2, n10 receives 7, and n30
+receives 2. No new supported labels or terminal tuples are introduced. The
+complete patch and intermediate integers are in
+sparks_internal_augmentation_result.json. Dimension remains 213.
+New cardinality:
+15609925195276692155575543709606916055744004839673692112508847256297275188725374719303349107831171969700738288716388050412706128748014319417531566351312102
+Baseline cardinality:
+15609924703245339893984806083857259279882332157558635066777799255021926625201087021646621462775492801573546067359710286093618411557986458485991942940970339
+New root approximately:
+5.295569594446965956176085820352674663073840973888491218141878992028958
+Baseline root approximately: 5.295569593663310722616297328200.
+An exact comparison is
+ M_old*(10^16)^213 < 52955695944469659^213 < M_new*(10^16)^213.
+Thus Theta(C11)>5.2955695944469659, strictly exceeding the pinned baseline.
+This is a small computational improvement, approximately 7.84e-10, rather
+than an exact capacity determination or a fundamentally new method.
+
+ATTRIBUTION AND LIMITS
+All base words, the schedule, and pre-existing tables are prior work. The
+context-local optimization idea was already used by Sparks. The present
+contribution is the 16-tuple patch with independently written search and
+verification. Retain upstream license and attribution notices. Independent
+literature review is necessary before any strongest-public-bound claim.
+An earlier five-tuple improvement of Hall is superseded by Sparks and is
+retained only as transparent experiment history, not a new-record claim.

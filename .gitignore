@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+*.aux
+output/pdf/*.log
+*.out
+experimental_construction/upstream_laverdi/
+
+# Hash-pinned fetched upstream files / generated derived certificate.
+literature/sparks_c11_certificate.json
+literature/sparks_c11_construction.md
+literature/sparks_c11_commits.json
+theory/sparks_internal_candidate.json
+theory/sparks_construction.md
+theory/sparks_tree.json
+literature/mustafa_c11_certificate.json
+output/*.zip

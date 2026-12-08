@@ -1,0 +1,314 @@
+{
+  "scope": "Exact node-specific separation and terminal-only greedy augmentation",
+  "baseline_M": "15582599747725938556497387007339123693403494682504054348610751383542277727755627434157080590458611172608390494998068584563458916101473230372692587835786446",
+  "dimension": 213,
+  "candidate_count": 9,
+  "accepted": [
+    {
+      "weight": "248298868703540607649967594680352894091683838055807024820162940302082338642279424995066663404548204254450421849697487247844403481778966532340000",
+      "tuple": [
+        2,
+        2,
+        23,
+        47
+      ]
+    },
+    {
+      "weight": "18555610146648068157147081154588829256549816867448893740634786085244762760017375040513166045172110034591765708004077796877142746471874572800",
+      "tuple": [
+        2,
+        15,
+        5,
+        14
+      ]
+    },
+    {
+      "weight": "2567924801332535585160111392436569036080685830271271966441351824341957189651981294990966577838198742476765475204187309826962450793657384000",
+      "tuple": [
+        2,
+        9,
+        15,
+        51
+      ]
+    },
+    {
+      "weight": "1300963602924261936343639383835515585786178906108393382601730995199389120932371640066284530833699206954820702076412914241648062253888992000",
+      "tuple": [
+        2,
+        2,
+        3,
+        14
+      ]
+    },
+    {
+      "weight": "42593216553731377199400370353033393501311241647811483311356472594006523151223588070775351537086722471874969281272890013538023615949299200",
+      "tuple": [
+        2,
+        11,
+        5,
+        14
+      ]
+    }
+  ],
+  "new_M": "15582599747974259892292695073586147138316148790543010104659403884733013657283087152914953768405241477205444080347225501640010969300228593145754689738374446",
+  "nodes": [
+    {
+      "node": "n1",
+      "dimension": 6,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n2",
+      "dimension": 9,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n3",
+      "dimension": 21,
+      "support": 10,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n4",
+      "dimension": 9,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n5",
+      "dimension": 15,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n6",
+      "dimension": 30,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n7",
+      "dimension": 12,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          19
+        ]
+      ]
+    },
+    {
+      "node": "n8",
+      "dimension": 9,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n9",
+      "dimension": 27,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n10",
+      "dimension": 78,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          2,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n11",
+      "dimension": 9,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n12",
+      "dimension": 15,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n13",
+      "dimension": 21,
+      "support": 13,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n14",
+      "dimension": 27,
+      "support": 14,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n15",
+      "dimension": 30,
+      "support": 14,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n16",
+      "dimension": 9,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n17",
+      "dimension": 15,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n18",
+      "dimension": 18,
+      "support": 13,
+      "extra_separated_supported_pairs": [
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "node": "n19",
+      "dimension": 21,
+      "support": 14,
+      "extra_separated_supported_pairs": [
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "node": "n20",
+      "dimension": 24,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n21",
+      "dimension": 27,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "node": "n22",
+      "dimension": 30,
+      "support": 14,
+      "extra_separated_supported_pairs": [
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "node": "n23",
+      "dimension": 33,
+      "support": 14,
+      "extra_separated_supported_pairs": [
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "node": "n24",
+      "dimension": 36,
+      "support": 14,
+      "extra_separated_supported_pairs": [
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "node": "n25",
+      "dimension": 12,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n26",
+      "dimension": 30,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n27",
+      "dimension": 6,
+      "support": 10,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n28",
+      "dimension": 12,
+      "support": 12,
+      "extra_separated_supported_pairs": [
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "node": "n29",
+      "dimension": 18,
+      "support": 13,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n30",
+      "dimension": 84,
+      "support": 15,
+      "extra_separated_supported_pairs": []
+    },
+    {
+      "node": "n31",
+      "dimension": 213,
+      "support": 1,
+      "extra_separated_supported_pairs": []
+    }
+  ],
+  "baseline_root": "5.295526035422003731849487203128065339505830893074319359936857668646664",
+  "new_root": "5.295526035422399921954187896726315153559860640470046684411773536877815"
+}
